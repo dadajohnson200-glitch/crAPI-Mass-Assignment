@@ -16,7 +16,7 @@ I placed a normal order for a car accessory ("Wheel") on the web frontend and ca
 }
 <img width="801" height="383" alt="response" src="https://github.com/user-attachments/assets/217da3e9-5fd2-442a-94d8-b1e3a07fac30" />
 
-3. Parameter Tampering
+2. Parameter Tampering
    
 I forwarded the request to Burp Suite Repeater to bypass the front-end validation rules entirely. To test how the backend handles unexpected inputs and unmapped properties, I modified the payload to include a negative integer (⁠-11⁠) for the quantity field and appended a hidden tracking parameter (⁠"status": "delivered"⁠):
 
@@ -27,7 +27,7 @@ I forwarded the request to Burp Suite Repeater to bypass the front-end validatio
 }
 <img width="799" height="386" alt="math mass assignment" src="https://github.com/user-attachments/assets/7fc99148-8f6c-4c13-bb54-1e2baafb148a" />
 
-3. xploitation & Business Logic Breakdown
+3. Exploitation
    
 The backend application accepted the modified JSON payload without enforcing strict boundaries or property whitelisting. Because the server blindly uses incoming data for its internal transactions, it executed the standard pricing math using my negative value:
                       Price * Quantity=Totl Cost
