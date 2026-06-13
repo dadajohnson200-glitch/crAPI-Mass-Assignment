@@ -1,12 +1,18 @@
-crAPI Lab: Exploiting Mass Assignment via Improper Input Binding (OWASP API06:2023)
-Overview
-During an application penetration testing lab on the crAPI (Completely Ridiculous API) platform, I identified a business logic flaw and a Mass Assignment vulnerability within the shopping component's order-processing mechanism.
+# crAPI Lab: Exploiting Mass Assignment via Improper Input Binding (OWASP API06:2023)
+
+## Overview
+During an application penetration testing lab on the **crAPI (Completely Ridiculous API)** platform, I identified a business logic flaw and a **Mass Assignment** vulnerability within the shopping component's order-processing mechanism. 
+
 The underlying problem stems from automatic data binding on the backend. The API endpoint implicitly trusts client-supplied JSON keys and maps them straight to database model structures without validating or filtering object properties. By shifting away from the browser UI and manipulating the raw HTTP requests in Burp Suite, I was able to alter data properties that should be strictly internal, resulting in an unauthorized account balance manipulation.
 
-Technical Walkthrough & Methodology
+---
 
-1. Intercepting the Request
-I placed a normal order for a car accessory ("Wheel") on the web frontend and captured the traffic using Burp Suite Proxy. The standard base payload targets the ⁠POST /workshop/api/shop/orders⁠ endpoint with the following structure:
+## Technical Walkthrough & Methodology
+
+### 1. Intercepting the Request
+I placed a normal order for a car accessory ("Wheel") on the web frontend and captured the traffic using Burp Suite Proxy. The standard base payload targets the `POST /workshop/api/shop/orders` endpoint with the following structure:
+
+```json
 {
   "product_id": 2,
   "quantity": 1
