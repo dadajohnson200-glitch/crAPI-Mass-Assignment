@@ -5,7 +5,7 @@ Overview
 During an application penetration testing lab on the crAPI (Completely Ridiculous API) platform, I identified a business logic flaw and a Mass Assignment vulnerability within the shopping component's order-processing mechanism.
 The underlying problem stems from automatic data binding on the backend. The API endpoint implicitly trusts client-supplied JSON keys and maps them straight to database model structures without validating or filtering object properties. By shifting away from the browser UI and manipulating the raw HTTP requests in Burp Suite, I was able to alter data properties that should be strictly internal, resulting in an unauthorized account balance manipulation.
 
-Technical Walkthrough & Methodology
+Technical Walkthrough:
 
 1. Intercepting the Request
 
@@ -16,7 +16,7 @@ I placed a normal order for a car accessory ("Wheel") on the web frontend and ca
 }
 <img width="801" height="383" alt="response" src="https://github.com/user-attachments/assets/217da3e9-5fd2-442a-94d8-b1e3a07fac30" />
 
-3. Parameter Tampering & Property Injection
+3. Parameter Tampering
    
 I forwarded the request to Burp Suite Repeater to bypass the front-end validation rules entirely. To test how the backend handles unexpected inputs and unmapped properties, I modified the payload to include a negative integer (⁠-11⁠) for the quantity field and appended a hidden tracking parameter (⁠"status": "delivered"⁠):
 
@@ -41,8 +41,8 @@ The API gateway responded with a ⁠200 OK⁠, echoing back an updated credit pr
 
 Remediation
 
-To secure this endpoint, developers should avoid blind automatic data binding (such as passing unvalidated body parameter maps straight into database models or ORM constructors).
- Data Transfer Objects (DTOs): Implement strict DTOs or explicit allow-lists at the controller level to bind only user-permitted properties (⁠product_id⁠ and positive integer boundaries for ⁠quantity⁠).
+To secure this endpoint, developers should avoid blind automatic data binding.
+ Data Transfer Objects (DTOs): Implement strict DTOs allow-lists at the controller level to bind only user-permitted properties (⁠product_id⁠ and positive integer boundaries for ⁠quantity⁠).
  Input Validation: Enforce server-side checks to reject any transaction payload where ⁠quantity⁠ is less than 1.
  Property Restriction: Ensure that internal operational attributes like ⁠status⁠ or ⁠credit⁠ can never be modified via user-facing submission pipeline
 
